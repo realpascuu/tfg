@@ -1,0 +1,49 @@
+{
+  "name": "code-room",
+  "version": "0.0.1",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/api"
+  ],
+  "scripts": {
+    "start": "npm run start:web",
+    "build": "npm run build:web && npm run build:api",
+    "lint": "npm run lint:web && npm run lint:api",
+    "lint:fix": "npm run lint:fix:web && npm run lint:fix:api",
+    "test": "npm run test:web && npm run test:api",
+    "format": "prettier --write .",
+    "cleancode": "npm run lint:fix && npm run format",
+    "start:web": "npm --workspace apps/web run start",
+    "build:web": "npm --workspace apps/web run build",
+    "test:web": "npm --workspace apps/web run test",
+    "lint:web": "npm --workspace apps/web run lint",
+    "lint:fix:web": "npm --workspace apps/web run lint:fix",
+    "start:api": "npm --workspace apps/api run start:dev",
+    "build:api": "npm --workspace apps/api run build",
+    "test:api": "npm --workspace apps/api run test",
+    "lint:api": "npm --workspace apps/api run lint",
+    "lint:fix:api": "npm --workspace apps/api run lint:fix",
+    "lint-staged": "lint-staged",
+    "prepare": "husky",
+    "pre-commit-hook": "npm run lint-staged"
+  },
+  "lint-staged": {
+    "*.{css,scss,md,json,yml,yaml,js,ts,mjs}": [
+      "prettier --write"
+    ],
+    "apps/**/src/**/*.{js,ts}": [
+      "eslint --fix --no-warn-ignored --cache"
+    ]
+  },
+  "devDependencies": {
+    "@commitlint/config-conventional": "^20.0.0",
+    "commitlint": "^20.1.0",
+    "eslint": "^9.37.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.2.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.3",
+    "prettier": "^3.6.2"
+  }
+}

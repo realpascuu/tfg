@@ -1,0 +1,10 @@
+{
+  "eslint.workingDirectories": [{ "mode": "auto" }],
+  "eslint.validate": ["typescript"],
+  "eslint.options": {
+    "ignorePattern": ["dist/**"]
+  },
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": true
+  }
+}

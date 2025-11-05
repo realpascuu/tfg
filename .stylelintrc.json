@@ -1,0 +1,35 @@
+{
+  "extends": [
+    "stylelint-config-standard-scss",
+    "stylelint-config-recess-order"
+  ],
+  "rules": {
+    "unit-allowed-list": ["%", "ch", "deg", "dvh", "fr", "s"],
+    "selector-class-pattern": [
+      "^[a-z]([-]?[a-z0-9]+)*(__[a-z0-9]([-]?[a-z0-9]+)*)?(--[a-z0-9]([-]?[a-z0-9]+)*)?$",
+      {
+        "resolveNestedSelectors": true,
+        "message": "Expected class selector to match BEM CSS pattern [block]__[element]--[modifier]"
+      }
+    ],
+    "property-disallowed-list": ["font-weight", "font-display", "font-style"],
+    "scss/dollar-variable-pattern": [
+      "[a-z0-9_-]",
+      {
+        "message": "Expected scss variable name to follow [a-z0-9_-]"
+      }
+    ],
+    "scss/percent-placeholder-pattern": [
+      "[a-z0-9_-]",
+      {
+        "message": "Expected percent placeholder name to be [a-z0-9_-]"
+      }
+    ],
+    "custom-property-pattern": [
+      "[a-z0-9_-]",
+      {
+        "message": "Expected custom property name to be [a-z0-9_-]"
+      }
+    ]
+  }
+}
